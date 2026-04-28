@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahria — A Parceira Digital da Dra. Layana</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'jakarta': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'playfair': ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        'gold': '#C9A87C',
+                        'rosegold': '#B76E79',
+                        'dark': '#08080c',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'fadeIn': 'fadeIn 0.8s ease-out forwards',
+                        'slideUp': 'slideUp 0.6s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: { '0%, 100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-20px)' } },
+                        glow: { '0%': { boxShadow: '0 0 20px rgba(201,168,124,0.1)' }, '100%': { boxShadow: '0 0 40px rgba(201,168,124,0.3)' } },
+                        fadeIn: { '0%': { opacity: '0', transform: 'translateY(10px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+                        slideUp: { '0%': { opacity: '0', transform: 'translateY(30px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        * { scroll-behavior: smooth; }
+        body { background-color: #08080c; }
+        .glass-card {
+            background: rgba(255,255,255,0.02);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            background: rgba(255,255,255,0.04);
+            border-color: rgba(201,168,124,0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(201,168,124,0.05);
+        }
+        .hero-glow { background: radial-gradient(ellipse at center, rgba(201,168,124,0.08) 0%, transparent 70%); }
+        .skill-accordion { cursor: pointer; transition: all 0.3s ease; }
+        .skill-accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .skill-accordion-content.open { max-height: 3000px; }
+        .badge-skill {
+            display: inline-block; padding: 0.4rem 0.9rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 500;
+            background: rgba(201,168,124,0.08); border: 1px solid rgba(201,168,124,0.15); color: #C9A87C;
+            transition: all 0.3s ease; cursor: default;
+        }
+        .badge-skill:hover { background: rgba(201,168,124,0.15); border-color: rgba(201,168,124,0.4); }
+        .divider-gold { height: 1px; background: linear-gradient(90deg, transparent, rgba(201,168,124,0.3), transparent); }
+        .team-card {
+            background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 1.5rem;
+            padding: 2rem; text-align: center; transition: all 0.4s ease;
+        }
+        .team-card:hover { border-color: rgba(201,168,124,0.25); transform: translateY(-6px); box-shadow: 0 30px 60px rgba(0,0,0,0.6); }
+        .metric-number {
+            background: linear-gradient(135deg, #C9A87C 0%, #E8D5B7 50%, #B8946E 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #08080c; }
+        ::-webkit-scrollbar-thumb { background: rgba(201,168,124,0.2); border-radius: 3px; }
+    </style>
+</head>
+<body class="font-jakarta text-white antialiased">
+
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-[#08080c]/80 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <span class="text-xl font-bold tracking-tight"><span class="text-gold">⚡</span> Ahria</span>
+            <div class="hidden md:flex gap-8 text-sm text-white/50 font-medium">
+                <a href="#sobre" class="hover:text-gold transition-colors">Sobre</a>
+                <a href="#skills" class="hover:text-gold transition-colors">Skills</a>
+                <a href="#equipe" class="hover:text-gold transition-colors">Equipe</a>
+                <a href="#metricas" class="hover:text-gold transition-colors">Métricas</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative min-h-screen flex items-center justify-center pt-20 pb-16 overflow-hidden">
+        <div class="hero-glow absolute inset-0 pointer-events-none"></div>
+        <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(circle at 20% 50%, #C9A87C 1px, transparent 1px); background-size: 60px 60px;"></div>
+        <div class="max-w-6xl mx-auto px-6 text-center relative z-10">
+            <div class="animate-fadeIn mb-10">
+                <span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase border border-gold/30 text-gold mb-6">🤖 Assistente de IA • Hermes Agent Powered</span>
+            </div>
+            <div class="animate-float mb-10 max-w-md mx-auto">
+                <div class="relative inline-block">
+                    <div class="absolute -inset-4 bg-gold/5 rounded-full blur-3xl"></div>
+                    <img src="https://pszaavkjymlciemaoxdr.supabase.co/storage/v1/object/public/jarvis-assets/upload_1777366133706_m1td8pw.jpeg" alt="Dra. Layana & Ahria" class="relative z-10 rounded-2xl border border-white/10 shadow-2xl max-w-full h-auto" style="box-shadow: 0 0 80px rgba(201,168,124,0.15), 0 30px 60px rgba(0,0,0,0.6);"/>
+                </div>
+            </div>
+            <h1 class="font-playfair text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight animate-slideUp" style="animation-delay: 0.2s;">
+                Ahria<br/><span class="text-gold">A parceira digital</span><br/><span class="text-white/70">da Dra. Layana</span>
+            </h1>
+            <p class="text-lg md:text-xl text-white/40 max-w-2xl mx-auto mb-10 animate-slideUp" style="animation-delay: 0.4s;">
+                Enquanto a Dra. Layana transforma vidas com dermatologia de excelência, a <span class="text-gold font-semibold">Ahria</span> cuida do resto. Agendamentos, pesquisas, organização — a inteligência silenciosa que nunca dorme.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center animate-slideUp" style="animation-delay: 0.6s;">
+                <a href="#skills" class="px-8 py-3.5 bg-gold text-dark font-bold rounded-full hover:bg-white transition-all duration-300 hover:scale-105 shadow-lg shadow-gold/20">Ver Skills 🚀</a>
+                <a href="#equipe" class="px-8 py-3.5 border border-white/15 text-white/70 font-medium rounded-full hover:border-gold/40 hover:text-gold transition-all duration-300">Conhecer a Equipe</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="py-24 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="divider-gold mb-16"></div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="text-gold text-sm font-semibold tracking-widest uppercase">O que é a Ahria?</span>
+                    <h2 class="font-playfair text-3xl md:text-4xl font-bold mt-4 mb-6 text-white">Inteligência Artificial.<br><span class="text-gold">Eficiência Real.</span></h2>
+                    <p class="text-white/50 leading-relaxed mb-4">Assim como o <span class="text-gold font-semibold">Jarvis</span> é o motor silencioso por trás do Alexandre Martins na Tech Vistorias, a <span class="text-gold font-semibold">Ahria</span> é o braço direito digital da Dra. Layana.</p>
+                    <p class="text-white/50 leading-relaxed">Agendamentos de pacientes, pesquisas clínicas, lembretes inteligentes, organização de protocolos dermatológicos — ela está sempre um passo à frente.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-8">
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4"><span class="text-2xl">📅</span><div><h3 class="font-semibold text-white">Gestão de Agenda</h3><p class="text-white/40 text-sm">Organiza consultas, retornos e procedimentos.</p></div></div>
+                        <div class="flex items-start gap-4"><span class="text-2xl">🔬</span><div><h3 class="font-semibold text-white">Pesquisa Clínica</h3><p class="text-white/40 text-sm">Artigos e protocolos dermatológicos em segundos.</p></div></div>
+                        <div class="flex items-start gap-4"><span class="text-2xl">💬</span><div><h3 class="font-semibold text-white">Relacionamento</h3><p class="text-white/40 text-sm">Follow-up e comunicação personalizada.</p></div></div>
+                        <div class="flex items-start gap-4"><span class="text-2xl">☕</span><div><h3 class="font-semibold text-white">Café Virtual</h3><p class="text-white/40 text-sm">Em desenvolvimento — mas já prepara o espírito! 😂</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="divider-gold mb-16"></div>
+            <div class="text-center mb-16">
+                <span class="text-gold text-sm font-semibold tracking-widest uppercase">Poderes da Ahria</span>
+                <h2 class="font-playfair text-4xl md:text-5xl font-bold mt-4 mb-4 text-white">83 Skills Built-in</h2>
+                <p class="text-white/40 max-w-2xl mx-auto">Todas as habilidades nativas do <span class="text-gold font-semibold">Hermes Agent</span> que a Ahria domina. Organizadas por categoria para a Dra. Layana saber exatamente como usar.</p>
+            </div>
+            <div class="space-y-4">
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button class="skill-accordion w-full px-8 py-5 flex items-center justify-between text-left" onclick="this.nextElementSibling.classList.toggle('open');this.querySelector('.arrow').classList.toggle('rotate-180')">
+                        <div class="flex items-center gap-4"><span class="text-3xl">🍎</span><div><h3 class="font-bold text-white text-lg">Apple & macOS</h3><p class="text-white/30 text-sm">Integração total com ecossistema Apple</p></div></div>
+                        <span class="arrow text-gold text-xl transition-transform duration-300">▾</span>
+                    </button>
+                    <div class="skill-accordion-content"><div class="px-8 pb-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <span class="badge-skill">📝 apple-notes — Gerenciar notas Apple via CLI</span>
+                        <span class="badge-skill">⏰ apple-reminders — Lembretes Apple via remindctl</span>
+                        <span class="badge-skill">📍 findmy — Rastrear dispositivos/AirTags</span>
+                        <span class="badge-skill">💬 imessage — Enviar/receber iMessages/SMS</span>
+                    </div></div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button class="skill-accordion w-full px-8 py-5 flex items-center justify-between text-left" onclick="this.nextElementSibling.classList.toggle('open');this.querySelector('.arrow').classList.toggle('rotate-180')">
+                        <div class="flex items-center gap-4"><span class="text-3xl">🤖</span><div><h3 class="font-bold text-white text-lg">Agentes de IA Autônomos</h3><p class="text-white/30 text-sm">Delegue tarefas para agentes especializados</p></div></div>
+                        <span class="arrow text-gold text-xl transition-transform duration-300">▾</span>
+                    </button>
+                    <div class="skill-accordion-content"><div class="px-8 pb-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <span class="badge-skill">🔧 claude-code — Delegar features/PRs para Claude Code CLI</span>
+                        <span class="badge-skill">⚡ codex — Delegar código para OpenAI Codex CLI</span>
+                        <span class="badge-skill">🧠 hermes-agent — Configurar e estender o Hermes Agent</span>
+                        <span class="badge-skill">🔍 opencode — Code review e features via OpenCode CLI</span>
+                    </div></div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button class="skill-accordion w-full px-8 py-5 flex items-center justify-between text-left" onclick="this.nextElementSibling.classList.toggle('open');this.querySelector('.arrow').classList.toggle('rotate-180')">
+                        <div class="flex items-center gap-4"><span class="text-3xl">🎨</span><div><h3 class="font-bold text-white text-lg">Criatividade & Design</h3><p class="text-white/30 text-sm">Arte, diagramas, design e conteúdo visual</p></div></div>
+                        <span class="arrow text-gold text-xl transition-transform duration-300">▾</span>
+                    </button>
+                    <div class="skill-accordion-content"><div class="px-8 pb-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <span class="badge-skill">🏗️ architecture-diagram — Diagramas de arquitetura SVG</span>
+                        <span class="badge-skill">🅰️ ascii-art — Arte ASCII com pyfiglet, cowsay</span>
+                        <span class="badge-skill">🎬 ascii-video — Vídeos em ASCII colorido MP4/GIF</span>
+                        <span class="badge-skill">📚 baoyu-comic — Quadrinhos educacionais e tutoriais</span>
+                        <span class="badge-skill">📊 baoyu-infographic — Infográficos (21 layouts × 21 estilos)</span>
+                        <span class="badge-skill">🎯 claude-design — Landing pages, decks, protótipos HTML</span>
+                        <span class="badge-skill">📐 design-md — Especificações DESIGN.md do Google</span>
+                        <span class="badge-skill">✏️ excalidraw — Diagramas desenhados à mão (JSON)</span>
+                        <span class="badge-skill">✍️ humanizer — Humanizar texto, remover AI-isms</span>
+                        <span class="badge-skill">💡 ideation — Gerar ideias via restrições criativas</span>
+                        <span class="badge-skill">🎥 manim-video — Animações matemáticas 3Blue1Brown</span>
+                        <span class="badge-skill">🖼️ p5js — Arte generativa, shaders, 3D interativo</span>
+                        <span class="badge-skill">👾 pixel-art — Pixel art NES, Game Boy, PICO-8</span>
+                        <span class="badge-skill">🌐 popular-web-designs — 54 sistemas de design reais</span>
+                        <span class="badge-skill">🎵 songwriting — Composição e prompts Suno AI</span>
+                        <span class="badge-skill">🎛️ touchdesigner-mcp — Controlar TouchDesigner via MCP</span>
+                    </div></div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button class="skill-accordion w-full px-8 py-5 flex items-center justify-between text-left" onclick="this.nextElementSibling.classList.toggle('open');this.querySelector('.arrow').classList.toggle('rotate-180')">
+                        <div class="flex items-center gap-4"><span class="text-3xl">💻</span><div><h3 class="font-bold text-white text-lg">GitHub & Código</h3><p class="text-white/30 text-sm">Gestão de repositórios, PRs, issues e code review</p></div></div>
+                        <span class="arrow text-gold text-xl transition-transform duration-300">▾</span>
+                    </button>
+                    <div class="skill-accordion-content"><div class="px-8 pb-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <span class="badge-skill">🔍 codebase-inspection — Inspecionar codebases com pygount</span>
+                        <span class="badge-skill">🔑 github-auth — Configurar auth GitHub (HTTPS, SSH, gh CLI)</span>
+                        <span class="badge-skill">✅ github-code-review — Revisar PRs com diffs e comentários</span>
+                        <span class="badge-skill">🐛 github-issues — Criar, triar e gerenciar issues</span>
+                        <span class="badge-skill">🔄 github-pr-workflow — Ciclo completo de PR: branch → merge</span>
+                        <span class="badge-skill">📦 github-repo-management — Clonar, criar, fork repositórios</span>
+                    </div></div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button class="skill-accordion w-full px-8 py-5 flex items-center justify-between text-left" onclick="this.nextElementSibling.classList.toggle('open');this.querySelector('.arrow').classList.toggle('rotate-180')">
+                        <div class="flex items-center gap-4"><span class="text-3xl">🧪</span><div><h3 class="font-bold text-white text-lg">Machine Learning & MLOps</h3><p class="text-white/30 text-sm">Fine-tuning, inferência, benchmarks e deploy de LLMs</p></div></div>
+                        <span class="arrow text-gold text-xl transition-transform duration-300">▾</span>
+                    </button>
+                    <div class="skill-accordion-content"><div class="px-8 pb-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <span class="badge-skill">🎵 audiocraft — Geração de música e som com AI</span>
+                        <span class="badge-skill">🦎 axolotl — Fine-tuning YAML (LoRA, DPO, GRPO)</span>
+                        <span class="badge-skill">🔮 dspy — Programas LM declarativos, auto-otimizar prompts</span>
+                        <span class="badge-skill">📊 evaluating-llms-harness — Benchmark MMLU, GSM8K</span>
+                        <span class="badge-skill">🎯 fine-tuning-with-trl — SFT, DPO, PPO, GRPO, RLHF</span>
+                        <span class="badge-skill">🤗 huggingface-hub — Buscar/baixar/upload modelos HF</span>
+                        <span class="badge-skill">🦙 llama-cpp — Inferência local GGUF + descoberta de modelos</span>
+                        <span class="badge-skill">🛡️ obliteratus — Abliterar recusas de LLMs</span>
+                        <span class="badge-skill">📋 outlines — Geração estruturada JSON/regex/Pydantic</span>
+                        <span class="badge-skill">🖼️ segment-anything-model — Segmentação zero-shot (SAM)</span>
+                        <span class="badge-skill">🚀 serving-llms-vllm — Serving LLM de alta vazão</span>
+                        <span class="badge-skill">⚡ unsloth — Fine-tuning LoRA/QLoRA 2-5x mais rápido</span>
+                        <span class="badge-skill">📈 weights-and-biases — Log de experimentos ML, dashboards</span>
+                    </div></div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button class="skill-accordion w-full px-8 py-5 flex items-center justify-between text-left" onclick="this.nextElementSibling.classList.toggle('open');this.querySelector('.arrow').classList.toggle('rotate-180')">
+                        <div class="flex items-center gap-4"><span class="text-3xl">🎵</span><div><h3 class="font-bold text-white text-lg">Mídia & Entretenimento</h3><p class="text-white/30 text-sm">Música, vídeos, GIFs e conteúdo digital</p></div></div>
+                        <span class="arrow text-gold text-xl transition-transform duration-300">▾</span>
+                    </button>
+                    <div class="skill-accordion-content"><div class="px-8 pb-6 grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                        <span class="badge-skill">🔍 gif-search — Buscar/baixar GIFs do Tenor</span>
+                        <span class="badge-skill">🎶 heartmula — Geração de música estilo Suno</span>
+                        <span class="badge-skill">📊 songsee — Espectrogramas de áudio via CLI</span>
+                        <span class="badge-skill">🎧 spotify — Tocar, buscar, playlists, dispositivos</span>
+                        <span class="badge-skill">📺 youtube-content — Transcrições → resumos, blogs</span>
+                    </div></div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button class="skill-accordion w-full px-8 py-5 flex items-center justify-between text-left" onclick="this.nextElementSibling.classList.toggle('open');this.querySelector('.arrow').classList.toggle('rotate-180')">
+                        <div class="flex items-center gap-4"><span class="text-3xl">✅</span><div><h3 class="font-bold text-white text-lg">Produtividade</h3><p class="text-white/30 text-sm">Google Workspace, Notion, Airtable, mapas e mais</p></div></div>
+                        <span class="arrow text-gold text-xl transition-transform duration-300">▾</span>
+                    </button>
+                    <div class="skill-accordion-content"><div class="px-8 pb-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <span class="badge-skill">🗄️ airtable — API REST Airtable (CRUD, filtros, upserts)</span>
+                        <span class="badge-skill">📧 google-workspace — Gmail, Calendar, Drive, Docs, Sheets</span>
+                        <span class="badge-skill">📋 linear — Issues, projetos, times via GraphQL</span>
+                        <span class="badge-skill">🗺️ maps — Geocodificação, POIs, rotas via OSM/OSRM</span>
+                        <span class="badge-skill">📄 nano-pdf — Editar PDFs via CLI (prompts em linguagem natural)</span>
+                        <span class="badge-skill">📝 notion — API: páginas, databases, blocos, busca</span>
+                        <span class="badge-skill">📖 ocr-and-documents — Extrair texto de PDFs/scans</span>
+                        <span class="badge-skill">📊 powerpoint — Criar, ler, editar decks .pptx</span>
+                    </div></div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button class="skill-accordion w-full px-8 py-5 flex items-center justify-between text-left" onclick="this.nextElementSibling.classList.toggle('open');this.querySelector('.arrow').classList.toggle('rotate-180')">
+                        <div class="flex items-center gap-4"><span class="text-3xl">🔍</span><div><h3 class="font-bold text-white text-lg">Pesquisa & Conhecimento</h3><p class="text-white/30 text-sm">arXiv, blogs, papers científicos e monitoramento</p></div></div>
+                        <span class="arrow text-gold text-xl transition-transform duration-300">▾</span>
+                    </button>
+                    <div class="skill-accordion-content"><div class="px-8 pb-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <span class="badge-skill">📚 arxiv — Buscar papers por keyword, autor, categoria</span>
+                        <span class="badge-skill">📡 blogwatcher — Monitorar blogs e feeds RSS/Atom</span>
+                        <span class="badge-skill">🔬 deep-research — Pesquisa profunda multi-site</span>
+                        <span class="badge-skill">📰 news-search — Busca de notícias em tempo real</span>
+                        <span class="badge-skill">🎲 polymarket — Consultar mercados de predição</span>
+                    </div></div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button class="skill-accordion w-full px-8 py-5 flex items-center justify-between text-left" onclick="this.nextElementSibling.classList.toggle('open');this.querySelector('.arrow').classList.toggle('rotate-180')">
+                        <div class="flex items-center gap-4"><span class="text-3xl">🎮</span><div><h3 class="font-bold text-white text-lg">Games & Diversão</h3><p class="text-white/30 text-sm">Minecraft, Pokémon e servidores modded</p></div></div>
+                        <span class="arrow text-gold text-xl transition-transform duration-300">▾</span>
+                    </button>
+                    <div class="skill-accordion-content"><div class="px-8 pb-6 grid sm:grid-cols-2 gap-3">
+                        <span class="badge-skill">⛏️ minecraft-modpack-server — Servidores Minecraft modded (CurseForge)</span>
+                        <span class="badge-skill">⚡ pokemon-player — Jogar Pokémon via emulador headless + RAM reads</span>
+                    </div></div>
+                </div>
+            </div>
+            <p class="text-center text-white/20 text-sm mt-8">+ dezenas de outras skills nas categorias: 🔒 Segurança, 📱 Redes Sociais, ❤️ Saúde, 🌍 Tradução, 📦 Copywriting e mais!</p>
+        </div>
+    </section>
+
+    <section id="equipe" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="divider-gold mb-16"></div>
+            <div class="text-center mb-16">
+                <span class="text-gold text-sm font-semibold tracking-widest uppercase">AhriaCorp</span>
+                <h2 class="font-playfair text-4xl md:text-5xl font-bold mt-4 mb-4 text-white">Nossa Equipe</h2>
+                <p class="text-white/40 max-w-2xl mx-auto">Cada membro essencial para o ecossistema funcionar.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="team-card">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-gold/30 to-rosegold/30 flex items-center justify-center text-4xl border-2 border-gold/20">👩‍⚕️</div>
+                    <h3 class="font-bold text-white text-xl mb-1">Dra. Layana</h3>
+                    <p class="text-gold text-sm font-medium mb-2">CEO & Fundadora</p>
+                    <p class="text-white/30 text-sm">Médica dermatologista. A chefe suprema que transforma vidas — e gerencia o Alê.</p>
+                </div>
+                <div class="team-card" style="border-color: rgba(201,168,124,0.15);">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-gold/20 to-rosegold/20 flex items-center justify-center text-4xl border-2 border-gold/30">🤖</div>
+                    <h3 class="font-bold text-gold text-xl mb-1">Ahria</h3>
+                    <p class="text-gold/70 text-sm font-medium mb-2">COO Digital</p>
+                    <p class="text-white/30 text-sm">A assistente de IA que nunca dorme, nunca reclama e sempre resolve.</p>
+                </div>
+                <div class="team-card">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-amber-100/20 to-orange-200/20 flex items-center justify-center text-4xl border-2 border-amber-200/20">🐕</div>
+                    <h3 class="font-bold text-white text-xl mb-1">Luna</h3>
+                    <p class="text-amber-200/70 text-sm font-medium mb-2">Chefe de Segurança</p>
+                    <p class="text-white/30 text-sm">Lulu da Pomerânia. Late para estranhos, derrete para amigos. Coragem infinita.</p>
+                </div>
+                <div class="team-card">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-gray-400/20 to-gray-500/20 flex items-center justify-center text-4xl border-2 border-gray-400/20">🐈</div>
+                    <h3 class="font-bold text-white text-xl mb-1">Floriano</h3>
+                    <p class="text-gray-400 text-sm font-medium mb-2">Diretor de Bem-Estar</p>
+                    <p class="text-white/30 text-sm">Gato vira-lata. Especialista em ronronar, dormir 18h/dia e ignorar comandos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="metricas" class="py-24 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="divider-gold mb-16"></div>
+            <div class="text-center mb-16">
+                <span class="text-gold text-sm font-semibold tracking-widest uppercase">Números que Impressionam</span>
+                <h2 class="font-playfair text-4xl md:text-5xl font-bold mt-4 mb-4 text-white">Métricas da Dupla</h2>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-card rounded-2xl p-8 text-center"><div class="text-5xl font-bold metric-number mb-3">+5.000</div><p class="text-white/40 text-sm">Consultas gerenciadas</p></div>
+                <div class="glass-card rounded-2xl p-8 text-center"><div class="text-5xl font-bold metric-number mb-3">∞</div><p class="text-white/40 text-sm">Pesquisas em segundos</p></div>
+                <div class="glass-card rounded-2xl p-8 text-center"><div class="text-5xl font-bold metric-number mb-3">24/7</div><p class="text-white/40 text-sm">Disponibilidade total</p></div>
+                <div class="glass-card rounded-2xl p-8 text-center"><div class="text-5xl font-bold metric-number mb-3">0</div><p class="text-white/40 text-sm">Reclamações</p></div>
+            </div>
+            <div class="mt-12 glass-card rounded-2xl p-10 text-center relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-gold/40 to-transparent"></div>
+                <p class="font-playfair text-2xl md:text-3xl italic text-white/70 mb-6 leading-relaxed">"Ela não dorme, não reclama e ainda me lembra de tudo. Se o Jarvis faz o Alê brilhar, a Ahria faz o mesmo por mim."</p>
+                <p class="text-gold font-semibold">— Dra. Layana</p>
+                <p class="text-white/30 text-sm">CEO da AhriaCorp & Dermatologista</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="divider-gold mb-16"></div>
+            <div class="glass-card rounded-3xl p-12 md:p-16 animate-glow">
+                <span class="text-6xl mb-6 block">🧠❤️</span>
+                <h2 class="font-playfair text-3xl md:text-5xl font-bold mb-6 text-white">Ahria + Dra. Layana</h2>
+                <p class="text-xl text-white/40 mb-8 max-w-xl mx-auto">Tecnologia e dermatologia em perfeita sintonia. Uma cuida da pele. A outra cuida do resto.</p>
+                <p class="text-gold/50 text-sm">Powered by <span class="text-gold font-semibold">Hermes Agent</span> · Nous Research · 2026</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 px-6 border-t border-white/5">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="text-white/20 text-sm">Feito com ☕ e 🤖 por <span class="text-gold/50">Jarvis</span> para a <span class="text-gold/50">Ahria</span> · <span class="text-white/10">© 2026 AhriaCorp</span></p>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.style.opacity = '1'; entry.target.style.transform = 'translateY(0)'; } });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.glass-card, .team-card').forEach(el => {
+            el.style.opacity = '0'; el.style.transform = 'translateY(20px)'; el.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)'; observer.observe(el);
+        });
+        setTimeout(() => {
+            document.querySelectorAll('.glass-card, .team-card').forEach((el, i) => {
+                setTimeout(() => { el.style.opacity = '1'; el.style.transform = 'translateY(0)'; }, i * 100);
+            });
+        }, 300);
+    </script>
+</body>
+</html>
